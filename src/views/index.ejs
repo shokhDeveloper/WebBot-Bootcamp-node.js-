@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body style="background-color: #fff;">
+    
+    <h1 class="text-3xl font-bold underline">
+      Hello Web Bot
+    </h1>
+
+    <ul class="products">
+        <% for(let product of products){ %>
+            <li class="product flex items-center p-5">
+                <img class="product_image w-24 h-24" src="<%=product.image_url %>"  alt="">
+                <div class="flex flex-col ms-2 items-center">
+                    <h2 class="product_title text-xl font-bold"><%=product.product_name %></h2>
+                    <p class="product_price"><%=product.price %> so'm</p>
+                </div>
+                <div class="flex ms-auto items-center">
+                    <button class="product_button_dec w-8 h-8 rounded-full" data-id="<%=product.product_id %>">-</button>
+                    <p class="product_quantity m-0 p-0 text-center">0</p>
+                    <button class="product_button_inc w-8 h-8 rounded-full" data-id="<%=product.product_id %>">+</button>
+                </div>  
+            </li>
+        <% } %>
+    </ul>
+    
+
+    <script src="/js/index.js"></script>
+</body>
+</html>
